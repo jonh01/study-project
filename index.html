@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz de Estudos com Google Sheets</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Aplicação de estudos com Google Sheets</p>
+          <h1>Quiz de revisão com conteúdo dinâmico</h1>
+          <p>
+            Carregue uma planilha pública em CSV, escolha filtros e estude com perguntas,
+            feedback e resumos em tempo real.
+          </p>
+        </div>
+        <div class="stats-card" id="stats-card">
+          <p><strong>Quizzes realizados:</strong> <span id="stats-quizzes">0</span></p>
+          <p><strong>Acertos:</strong> <span id="stats-correct">0</span></p>
+          <p><strong>Erros:</strong> <span id="stats-wrong">0</span></p>
+        </div>
+      </header>
+
+      <section class="config-card">
+        <h2>Configuração</h2>
+        <form id="setup-form" class="setup-form">
+          <label>
+            Arquivo CSV das Perguntas
+            <input id="csv-questions" name="csvQuestions" type="file" accept=".csv,text/csv" />
+          </label>
+          <label>
+            Arquivo CSV dos Conhecimentos
+            <input id="csv-knowledge" name="csvKnowledge" type="file" accept=".csv,text/csv" />
+          </label>
+          <p class="hint">Você pode importar os arquivos CSV locais da sua planilha. Se nenhum arquivo for enviado, a aplicação usará os dados de exemplo.</p>
+
+          <div class="grid">
+            <label>
+              Categoria
+              <select id="filter-category" name="category"></select>
+            </label>
+            <label>
+              Subcategoria
+              <select id="filter-subcategory" name="subcategory"></select>
+            </label>
+            <label>
+              Dificuldade
+              <select id="filter-difficulty" name="difficulty"></select>
+            </label>
+            <label>
+              Quantidade
+              <select id="filter-quantity" name="quantity">
+                <option value="5">5 perguntas</option>
+                <option value="10">10 perguntas</option>
+                <option value="15">15 perguntas</option>
+                <option value="20">20 perguntas</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="checkbox">
+            <input id="filter-random" name="random" type="checkbox" />
+            Modo aleatório
+          </label>
+
+          <button type="submit">Iniciar quiz</button>
+        </form>
+        <p id="status-message" class="status-message info">Aguardando configuração...</p>
+      </section>
+
+      <section id="quiz-section" class="quiz-card hidden">
+        <div id="quiz-progress" class="quiz-progress"></div>
+        <div id="quiz-area"></div>
+      </section>
+
+      <section id="results-section" class="results-card hidden"></section>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/sheets.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
