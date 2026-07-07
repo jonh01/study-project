@@ -78,6 +78,7 @@
       UI.populateFilters(state.questions, state.knowledge);
 
       state.session = Quiz.createSession(state.questions, filters);
+      document.getElementById("config-card").classList.add("hidden");
       document.getElementById("quiz-section").classList.remove("hidden");
       document.getElementById("results-section").classList.add("hidden");
       UI.renderQuestion(state.session, state.knowledgeById);
@@ -91,6 +92,19 @@
       console.error(error);
       UI.setStatus("Não foi possível importar os arquivos. Tente novamente ou use os dados de exemplo.", "error");
     }
+  }
+
+  function handleRestart(event) {
+    const button = event.target.closest("#restart-quiz");
+    if (!button) {
+      return;
+    }
+
+    state.session = null;
+    document.getElementById("config-card").classList.remove("hidden");
+    document.getElementById("quiz-section").classList.add("hidden");
+    document.getElementById("results-section").classList.add("hidden");
+    UI.setStatus("Pronto para começar. Selecione os arquivos CSV e inicie o quiz.", "info");
   }
 
   function handleAnswer(event) {
@@ -159,6 +173,7 @@
     document.getElementById("quiz-area").addEventListener("click", handleAnswer);
     document.getElementById("quiz-area").addEventListener("click", handleNext);
     document.getElementById("quiz-area").addEventListener("click", handleHint);
+    document.getElementById("results-section").addEventListener("click", handleRestart);
     initialize().catch((error) => {
       console.error(error);
       UI.setStatus("Erro ao carregar os dados. Tente novamente ou continue com os exemplos locais.", "error");

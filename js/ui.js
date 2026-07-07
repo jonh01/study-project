@@ -129,8 +129,10 @@
   UI.renderResults = function (summary, session) {
     const resultsSection = document.getElementById("results-section");
     const quizSection = document.getElementById("quiz-section");
+    const configCard = document.getElementById("config-card");
     quizSection.classList.add("hidden");
     resultsSection.classList.remove("hidden");
+    configCard.classList.add("hidden");
 
     resultsSection.innerHTML = `
       <h2>Resumo do quiz</h2>
@@ -146,6 +148,7 @@
           .map((item) => `<li>${Utils.escapeHtml(item.question.pergunta)} — ${item.isCorrect ? "correta" : "incorreta"}</li>`)
           .join("")}
       </ul>
+      <button id="restart-quiz" type="button">Voltar à configuração</button>
     `;
   };
 
